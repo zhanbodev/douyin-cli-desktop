@@ -64,14 +64,10 @@ h1, h2, h3, p { margin: 0; }
 }
 .brand { display: flex; align-items: center; gap: 10px; padding-inline: 6px; white-space: nowrap; }
 .brand-mark {
-  display: grid;
-  flex: 0 0 40px;
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
   height: 40px;
-  place-items: center;
-  border-radius: 12px;
-  color: #fff;
-  background: linear-gradient(145deg, #4788ff, #205bea 72%);
-  box-shadow: 0 4px 9px rgba(32, 91, 228, .18);
 }
 .brand strong, .brand small, .rail-connection strong, .rail-connection small { display: block; }
 .brand strong { font-size: 15px; letter-spacing: .02em; }
@@ -347,8 +343,7 @@ dialog::backdrop { background: rgba(167, 197, 239, .4); backdrop-filter: blur(5p
   .workspace { display: block; padding: 8px 12px 22px; }
   .rail { position: relative; top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; height: auto; min-height: 0; padding: 9px; }
   .brand { padding: 0; }
-  .brand-mark { flex-basis: 33px; height: 33px; }
-  .brand-mark svg { width: 19px; height: 19px; }
+  .brand-mark { width: 33px; height: 33px; }
   .brand strong { font-size: 13px; }
   .brand small { margin-top: 2px; }
   .rail-section { display: flex; gap: 5px; min-width: 0; grid-column: 1 / -1; grid-row: 2; margin: 0; overflow-x: auto; }

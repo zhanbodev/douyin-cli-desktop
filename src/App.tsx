@@ -204,7 +204,10 @@ export function App() {
   return (
     <div className="workspace">
       <aside className="rail" aria-label="工作区">
-        <div className="brand"><span className="brand-mark"><Icon name="chart" size={23} /></span><div><strong>创作者工作台</strong><small>抖音 CLI</small></div></div>
+        <div className="brand">
+          <img className="brand-mark" src="/icons/workbench-192.png" width="40" height="40" alt="" />
+          <div><strong>创作者工作台</strong><small>抖音 CLI</small></div>
+        </div>
         <nav className="rail-section" aria-label="工作台导航">
           <button className="rail-link" type="button" aria-current={view === 'search' ? 'page' : undefined} onClick={() => navigate('search')}><Icon name="search" />搜选题</button>
           <button className="rail-link" type="button" aria-current={view === 'compare' ? 'page' : undefined} onClick={() => navigate('compare')} disabled={!comparison}><Icon name="stack" />作品对比</button>
