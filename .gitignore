@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+.local-tools/
+.local-data/
+.env
+.env.*
+*.tsbuildinfo
+.DS_Store
