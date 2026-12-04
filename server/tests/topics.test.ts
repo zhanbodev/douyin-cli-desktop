@@ -4,8 +4,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { topicMarkdown, type AnalysisResult, type AnalysisWork, type TopicDraft, type TopicReference } from '../shared/topics.ts';
-import { createApp } from './app.ts';
+import { topicMarkdown, type AnalysisResult, type AnalysisWork, type TopicDraft, type TopicReference } from '../../shared/topics.ts';
+import { createApp } from '../app.ts';
 
 const draft: TopicDraft = {
   title: '从零装一套本地工具', audience: '第一次动手的创作者', problem: '不知道如何验证安装成功',

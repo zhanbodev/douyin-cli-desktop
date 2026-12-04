@@ -1,0 +1,25 @@
+.search-panel { padding: 16px; }
+.source-switch { display: inline-flex; gap: 3px; padding: 3px; margin-bottom: 13px; border: 1px solid #d7e5f8; background: rgba(225, 237, 254, .66); border-radius: 9px; }
+.source-switch button { padding: 5px 10px; border: 0; border-radius: 6px; background: transparent; color: #435b7c; font-size: 12px; line-height: 1.45; }
+.source-switch button[aria-pressed="true"] { color: #174ac7; background: #fbfdff; box-shadow: 0 1px 4px rgba(46, 94, 162, .13); font-weight: 650; }
+.search-fields { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(106px, 145px) minmax(100px, 130px) auto; gap: 11px; align-items: end; }
+.search-fields .button { min-height: 42px; }
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.example-row button { padding: 4px 8px; color: #365a89; border: 1px solid #cfe0f6; border-radius: 7px; background: #f0f7ff; font-size: 12px; }
+.example-row button:hover { background: #e0eeff; }
+
+.results { margin-top: 24px; }
+.results-heading { margin-bottom: 13px; }
+.results-heading h2, .section-heading h2, .editor-panel h2 { font-size: 21px; letter-spacing: -.025em; }
+.results-heading p { margin-top: 5px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
+.stat { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px; border-radius: 13px; }
+.stat > div { min-width: 0; }
+.stat > div > span { display: block; color: var(--muted); font-size: 12px; }
+.stat strong { display: block; margin-top: 6px; font-size: clamp(19px, 2.6vw, 27px); line-height: 1; letter-spacing: -.025em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat strong small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.stat strong .missing { font-size: 14px; }
+.stat-icon { display: grid; flex: 0 0 38px; height: 38px; place-items: center; border-radius: 10px; background: #e4efff; color: var(--accent); }
+.likes > span { display: block; }
+.bar { width: 49px; height: 4px; margin: 4px 0 0 auto; border-radius: 10px; background: #dce9fc; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: #356dea; }

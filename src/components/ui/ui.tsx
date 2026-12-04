@@ -1,5 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import type { Source } from '../shared/search';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 export const dates = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai' });
 const numbers = new Intl.NumberFormat('zh-CN');
@@ -26,19 +25,6 @@ export function Icon({ name, size = 18 }: { name: 'search' | 'arrow' | 'external
 
 export function PageHeading({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
   return <header className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{actions}</header>;
-}
-
-export function SourceBadge({ source }: { source: Source }) {
-  return <span className="source-badge" data-source={source}>{source === 'sample' ? '示例数据' : '官方抖音'}</span>;
-}
-
-export function WorkThumbnail({ source, large = false }: { source: string | null; large?: boolean }) {
-  const [failed, setFailed] = useState<string | null>(null);
-  const image = source && source !== failed;
-  if (large && !image) return null;
-  return <span className={large ? 'work-thumbnail large-thumbnail' : 'work-thumbnail'} aria-hidden="true">
-    {image ? <img src={source} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setFailed(source)} /> : <Icon name="stack" size={17} />}
-  </span>;
 }
 
 export function Modal({ children, title, onClose }: { children: ReactNode; title: string; onClose: () => void }) {

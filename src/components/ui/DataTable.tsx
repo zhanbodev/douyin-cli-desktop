@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { errorText } from './api';
-import type { PageControls } from './usePageQuery';
+import { errorText } from '../../lib/api';
+import type { PageControls } from '../../lib/usePageQuery';
 import { Icon } from './ui';
 
 export interface DataColumn<Row> {

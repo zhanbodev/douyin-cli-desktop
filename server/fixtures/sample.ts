@@ -1,4 +1,9 @@
-import type { SearchRequest, Work } from '../shared/search.ts';
+import type { SearchRequest, Work } from '../../shared/search.ts';
+import { AppError } from '../lib/errors.ts';
+
+export function requireDemo(enabled: boolean, requested: boolean) {
+  if (requested && !enabled) throw new AppError('DEMO_DISABLED', '示例数据仅在示例模式下可用。', 403);
+}
 
 const samples = [
   { title: '我把 AI 助手装进了自己的电脑', author: '阿澈的开发手记', hours: 32, likes: 12846, comments: 419, tags: '本地 AI 工具 开源 自部署', text: '开头先展示断网时仍能正常回答的效果。接着演示下载安装到第一次对话的过程，最后对比本地运行与云端服务的使用场景。' },

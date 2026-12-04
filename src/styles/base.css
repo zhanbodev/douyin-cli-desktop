@@ -1,0 +1,18 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 17% 48%, rgba(195, 221, 252, .55), transparent 58%),
+    radial-gradient(ellipse at 70% 1%, rgba(213, 233, 253, .8), transparent 56%),
+    linear-gradient(135deg, #f2f8ff, #e9f3ff 66%, #e3effd);
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { opacity: .53; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+h1, h2, h3, p { margin: 0; }

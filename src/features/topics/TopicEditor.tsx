@@ -1,5 +1,5 @@
-import { topicFields, topicMarkdown, type TopicDraft, type TopicReference } from '../shared/topics';
-import { InputField, TextAreaField } from './FormFields';
+import { topicFields, topicMarkdown, type TopicDraft, type TopicReference } from '../../../shared/topics';
+import { InputField, TextAreaField } from '../../components/ui/FormFields';
 
 function downloadMarkdown(draft: TopicDraft, references: TopicReference[]) {
   const name = draft.title.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 70) || '选题卡';

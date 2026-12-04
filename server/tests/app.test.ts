@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { SearchRequest } from '../shared/search.ts';
-import { createApp } from './app.ts';
-import { decodeSearchCursor, normalizeSearch, normalizeVideoText, parseCliJson } from './douyin.ts';
-import { AppError } from './errors.ts';
+import type { SearchRequest } from '../../shared/search.ts';
+import { createApp } from '../app.ts';
+import { decodeSearchCursor, normalizeSearch, normalizeVideoText, parseCliJson } from '../adapters/douyin.ts';
+import { AppError } from '../lib/errors.ts';
 
 const sampleQuery: SearchRequest = { source: 'sample', keyword: '本地 AI 工具', sort: 'likes', window: 'week' };
 

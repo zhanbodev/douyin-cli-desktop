@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { pageSize, type PageResult } from '../shared/pagination';
+import { pageSize, type PageResult } from '../../shared/pagination';
 
 interface Position<Query> {
   query: Query;

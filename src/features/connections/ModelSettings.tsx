@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import type { ModelSettings as Settings } from '../shared/topics';
-import { api, errorText } from './api';
-import { InputField } from './FormFields';
-import { Modal } from './ui';
+import type { ModelSettings as Settings } from '../../../shared/topics';
+import { api, errorText } from '../../lib/api';
+import { InputField } from '../../components/ui/FormFields';
+import { Modal } from '../../components/ui/ui';
 
 export function ModelSettings({ settings, onChange, onClose }: { settings: Settings; onChange: (next: Settings) => void; onClose: () => void }) {
   const [baseUrl, setBaseUrl] = useState(settings.configured ? settings.baseUrl : '');

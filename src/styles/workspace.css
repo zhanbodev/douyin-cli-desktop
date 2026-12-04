@@ -1,0 +1,64 @@
+.workspace {
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  min-height: 100vh;
+  gap: clamp(18px, 2.2vw, 34px);
+  padding: 14px clamp(14px, 2vw, 30px) 22px 14px;
+}
+.rail, .search-panel, .data-panel, .stat, .empty-state, .compare-card, .analysis-panel, .editor-panel {
+  border: 1px solid var(--glass-edge);
+  background: var(--surface);
+  box-shadow: var(--raised);
+  border-radius: var(--radius);
+  backdrop-filter: blur(13px);
+}
+.rail {
+  position: sticky;
+  top: 14px;
+  height: calc(100dvh - 28px);
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 23px 12px 14px;
+  background: rgba(247, 251, 255, .6);
+}
+.brand { display: flex; align-items: center; gap: 10px; padding-inline: 6px; white-space: nowrap; }
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.brand strong, .brand small, .rail-connection strong, .rail-connection small { display: block; }
+.brand strong { font-size: 15px; letter-spacing: .02em; }
+.brand small { margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+.rail-section { display: grid; gap: 5px; margin-top: 34px; }
+.rail-link, .rail-connection {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 10px;
+  color: #344969;
+  background: transparent;
+  text-align: left;
+}
+.rail-link { min-height: 41px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.rail-link[aria-current="page"] { color: #174ac7; background: rgba(199, 221, 255, .74); }
+.rail-link:hover:not(:disabled), .rail-connection:hover { background: rgba(203, 225, 252, .55); }
+.rail-link[aria-current="page"]:hover { background: #c7ddff; }
+.model-link { margin-top: auto; margin-bottom: 6px; }
+.rail-connection { gap: 8px; padding-block: 8px; }
+.rail-connection strong { font-size: 12px; font-weight: 650; }
+.rail-connection small { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.rail-connection i { margin-left: auto; }
+.status-dot { display: inline-block; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #7393bd; }
+.status-dot.connected { background: #26804e; }
+
+.main { width: 100%; max-width: 1440px; margin-inline: auto; padding: 20px 0 34px; }
+.page-heading, .results-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.page-heading { margin-bottom: 23px; }
+.page-heading h1 { color: #112343; font-size: clamp(31px, 4vw, 46px); line-height: 1.12; letter-spacing: -.044em; }
+.page-heading p { color: var(--muted); margin-top: 8px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }

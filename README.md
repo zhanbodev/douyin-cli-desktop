@@ -43,7 +43,12 @@ npm run demo
 
 ## 开发与构建
 
-前端使用 React、TypeScript 和 Vite，后端使用 Node.js 和 Fastify。`src/` 存放网页界面，`server/` 负责调用 CLI、请求模型和保存选题卡，`shared/` 包含前后端共用的数据类型。搜索结果和选题库共用 `DataTable` 和 `usePageQuery` 处理列表与分页。
+前端使用 React、TypeScript 和 Vite，后端使用 Node.js 和 Fastify。
+
+- `src/app/` 放应用入口组件和工作台布局，`src/features/` 按搜索、选题、连接组织页面和业务逻辑。
+- `src/components/` 放共享组件，`src/lib/` 放 API 请求和分页逻辑，`src/styles/` 放基础主题、表单、表格和各功能样式。搜索结果和选题库共用 `DataTable` 和 `usePageQuery`。
+- `server/routes/` 定义 HTTP 接口，`server/adapters/` 对接官方 CLI 和模型服务，`server/storage/` 保存选题卡，`server/fixtures/` 提供示例数据。
+- `shared/` 放前后端共用的请求、响应和分页类型。
 
 ```sh
 npm run typecheck

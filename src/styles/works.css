@@ -1,0 +1,5 @@
+.source-badge { display: inline-block; width: fit-content; flex: 0 0 auto; padding: 5px 9px; border: 1px solid #c9e0fa; border-radius: 7px; background: rgba(237, 247, 255, .9); color: #315b83; font-size: 11px; font-weight: 650; }
+.source-badge[data-source="sample"] { color: #214bb8; background: #e3eeff; }
+.work-thumbnail { display: grid; width: 42px; height: 32px; flex-shrink: 0; place-items: center; overflow: hidden; border-radius: 7px; color: #356cbd; background: #e0eeff; }
+.work-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.large-thumbnail { width: 100%; height: auto; aspect-ratio: 16 / 8; margin-bottom: 10px; border-radius: 10px; }

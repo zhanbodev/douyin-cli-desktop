@@ -1,11 +1,12 @@
 import { resolve } from 'node:path';
 import type { FastifyInstance } from 'fastify';
-import type { PageQuery } from '../shared/pagination.ts';
-import { topicFields, type AnalysisRequest, type TopicDraft, type TopicReference } from '../shared/topics.ts';
-import { createCardStore } from './card-store.ts';
-import { AppError } from './errors.ts';
-import { createModelSession, type ModelInput } from './model.ts';
-import { cursorSchema, offsetPage, requireDemo } from './pagination.ts';
+import type { PageQuery } from '../../shared/pagination.ts';
+import { topicFields, type AnalysisRequest, type TopicDraft, type TopicReference } from '../../shared/topics.ts';
+import { createModelSession, type ModelInput } from '../adapters/model.ts';
+import { requireDemo } from '../fixtures/sample.ts';
+import { AppError } from '../lib/errors.ts';
+import { cursorSchema, offsetPage } from '../lib/pagination.ts';
+import { createCardStore } from '../storage/card-store.ts';
 
 export interface TopicRouteOptions {
   dataDirectory?: string;

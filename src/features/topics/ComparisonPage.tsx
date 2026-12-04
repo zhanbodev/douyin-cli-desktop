@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { publishWindows, type SearchRequest, type Work } from '../shared/search';
-import { blankDraft, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type ModelSettings, type TopicCard, type TopicDraft, type TopicReference } from '../shared/topics';
-import { api, errorText } from './api';
+import { publishWindows, type SearchRequest, type Work } from '../../../shared/search';
+import { blankDraft, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type ModelSettings, type TopicCard, type TopicDraft, type TopicReference } from '../../../shared/topics';
+import { api, errorText } from '../../lib/api';
 import { TopicEditor } from './TopicEditor';
-import { countLabel, dates, Icon, PageHeading, SourceBadge, WorkThumbnail } from './ui';
+import { countLabel, dates, Icon, PageHeading } from '../../components/ui/ui';
+import { SourceBadge, WorkThumbnail } from '../../components/works/WorkPresentation';
 
 export interface Comparison {
   query: SearchRequest;

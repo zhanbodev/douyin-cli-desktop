@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { TopicCard, TopicDraft, TopicReference } from '../shared/topics.ts';
-import { AppError } from './errors.ts';
+import type { TopicCard, TopicDraft, TopicReference } from '../../shared/topics.ts';
+import { AppError } from '../lib/errors.ts';
 
 export function createCardStore(directory: string) {
   const filepath = join(directory, 'cards.json');

@@ -3,9 +3,9 @@ import { constants } from 'node:fs';
 import { access, open } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { delimiter, isAbsolute, join, resolve } from 'node:path';
-import { pageSize, type PageResult } from '../shared/pagination.ts';
-import type { Connection, LoginResult, SearchRequest, Work } from '../shared/search.ts';
-import { AppError as CliError } from './errors.ts';
+import { pageSize, type PageResult } from '../../shared/pagination.ts';
+import type { Connection, LoginResult, SearchRequest, Work } from '../../shared/search.ts';
+import { AppError as CliError } from '../lib/errors.ts';
 
 type JsonObject = Record<string, unknown>;
 type CliLogin = Omit<Extract<LoginResult, { status: 'pending' }>, 'qrUrl'> & { image: Buffer };

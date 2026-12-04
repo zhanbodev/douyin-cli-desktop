@@ -1,0 +1,20 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #142542;
+  background: #eaf4ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+  --text: #142542;
+  --muted: #4b6282;
+  --accent: #205be4;
+  --accent-hover: #184ac1;
+  --accent-soft: #e4efff;
+  --line: #cbdcf0;
+  --glass-edge: rgba(255, 255, 255, .95);
+  --surface: rgba(251, 253, 255, .78);
+  --control: rgba(255, 255, 255, .68);
+  --raised: 0 8px 24px rgba(45, 89, 149, .07);
+  --radius: 17px;
+}

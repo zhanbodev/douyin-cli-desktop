@@ -1,0 +1,5 @@
+.qr-block { display: grid; justify-items: center; gap: 7px; }
+.qr-block img { max-width: 100%; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.settings-actions { justify-content: flex-end; margin-top: 5px; }
+.settings-actions .text-button { margin-right: auto; }
+.settings-form .sample-note { margin-top: -6px; }

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { PageResult } from '../shared/pagination';
-import type { TopicCard, TopicDraft } from '../shared/topics';
-import { api, errorText } from './api';
-import { DataTable, type DataColumn } from './DataTable';
+import type { PageResult } from '../../../shared/pagination';
+import type { TopicCard, TopicDraft } from '../../../shared/topics';
+import { api, errorText } from '../../lib/api';
+import { DataTable, type DataColumn } from '../../components/ui/DataTable';
 import { TopicEditor } from './TopicEditor';
-import { dates, Icon, PageHeading } from './ui';
-import { usePageQuery } from './usePageQuery';
+import { dates, Icon, PageHeading } from '../../components/ui/ui';
+import { usePageQuery } from '../../lib/usePageQuery';
 
 function loadCards(_query: null, cursor: string | undefined, signal: AbortSignal) {
   const params = cursor ? `?${new URLSearchParams({ cursor })}` : '';

@@ -1,5 +1,5 @@
-import { topicFields, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type AnalysisWork, type ModelSettings, type TopicDraft } from '../shared/topics.ts';
-import { AppError } from './errors.ts';
+import { topicFields, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type AnalysisWork, type ModelSettings, type TopicDraft } from '../../shared/topics.ts';
+import { AppError } from '../lib/errors.ts';
 
 export interface ModelInput {
   baseUrl: string;
