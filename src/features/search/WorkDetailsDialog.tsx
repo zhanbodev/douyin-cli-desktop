@@ -1,5 +1,6 @@
+import { Modal } from '../../components/ui/Modal';
 import type { Work } from '../../../shared/search';
-import { countLabel, dates, Icon, Modal } from '../../components/ui/ui';
+import { countLabel, dates, Icon } from '../../components/ui/ui';
 
 export function WorkDetailsDialog({ work, onClose }: { work: Work; onClose: () => void }) {
   return (

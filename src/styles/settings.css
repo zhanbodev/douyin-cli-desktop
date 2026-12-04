@@ -1,0 +1,5 @@
+.model-settings { max-width: 760px; margin-top: 0; }
+.model-settings .section-heading { flex-wrap: wrap; }
+.model-settings-current { max-width: 100%; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.model-settings-current strong { color: var(--text); }
+.settings-form { display: grid; min-width: 0; gap: 13px; }

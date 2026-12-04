@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { pageSize, type PageResult } from '../../shared/pagination';
+import { useToast } from '../components/ui/Toast';
+import { errorText } from './api';
 
 interface Position<Query> {
   query: Query;
@@ -20,8 +22,9 @@ export interface PageControls {
 
 export function usePageQuery<Query, Row, Result extends PageResult<Row> = PageResult<Row>>(
   loadPage: (query: Query, cursor: string | undefined, signal: AbortSignal) => Promise<Result>,
-  onError?: (error: unknown) => void,
+  onError?: (error: unknown) => boolean,
 ) {
+  const { notify } = useToast();
   const request = useRef<AbortController | null>(null);
   const attempted = useRef<Position<Query> | null>(null);
   const [loaded, setLoaded] = useState<{ page: Result; position: Position<Query> } | null>(null);
@@ -46,11 +49,13 @@ export function usePageQuery<Query, Row, Result extends PageResult<Row> = PageRe
     setBusy(true);
     setError(null);
     void loadPage(position.query, position.cursors[position.index], controller.signal).then((page) => {
-      if (!controller.signal.aborted) setLoaded({ page, position });
+      if (controller.signal.aborted) return;
+      setLoaded({ page, position });
+      if (page.paginationWarning) notify({ tone: 'warning', message: page.paginationWarning });
     }).catch((cause: unknown) => {
       if (controller.signal.aborted) return;
       setError(cause);
-      onError?.(cause);
+      if (!onError?.(cause)) notify({ tone: 'error', message: errorText(cause) });
     }).finally(() => {
       if (!controller.signal.aborted) setBusy(false);
     });

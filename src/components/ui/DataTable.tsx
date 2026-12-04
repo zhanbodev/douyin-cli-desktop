@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { errorText } from '../../lib/api';
 import type { PageControls } from '../../lib/usePageQuery';
 import { Icon } from './ui';
 
@@ -20,15 +19,13 @@ interface Props<Row> {
   empty: ReactNode;
   page: PageControls;
   error?: unknown;
-  warning?: string;
   toolbar?: ReactNode;
 }
 
-export function DataTable<Row>({ label, columns, rows, rowKey, selected, empty, page, error, warning, toolbar }: Props<Row>) {
+export function DataTable<Row>({ label, columns, rows, rowKey, selected, empty, page, error, toolbar }: Props<Row>) {
   const maxPage = page.total === null ? null : Math.max(1, Math.ceil(page.total / page.pageSize));
   return <div className="data-panel" aria-busy={page.busy}>
     {toolbar && <div className="data-toolbar">{toolbar}</div>}
-    {Boolean(error) && <p className="notice danger table-notice" role="alert">{errorText(error)}</p>}
     <div className="data-scroll">
       <table className="data-table" aria-label={label} style={{ minWidth: columns.length * 96 }}>
         <thead><tr>{columns.map((column) => <th key={column.id} scope="col" data-align={column.align} style={column.width ? { width: column.width } : undefined}>{column.label}</th>)}</tr></thead>
@@ -38,7 +35,6 @@ export function DataTable<Row>({ label, columns, rows, rowKey, selected, empty, 
         </tbody>
       </table>
     </div>
-    {warning && <p className="table-warning" role="status">{warning}</p>}
     <nav className="pagination" aria-label={`${label}分页`}>
       <span className="page-summary" aria-live="polite">{page.busy ? '正在查询…' : `${page.total === null ? `本页 ${rows.length} 条` : `共 ${page.total} 条`} · 每页 ${page.pageSize} 条`}</span>
       <div className="page-actions">

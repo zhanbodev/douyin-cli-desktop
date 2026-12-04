@@ -1,3 +1,4 @@
+import type { ModelProviderId } from './models.ts';
 import type { Source, Work } from './search.ts';
 
 export const topicFields = {
@@ -30,7 +31,7 @@ export type AnalysisWork = Pick<Work, 'id' | 'title' | 'publishedAt' | 'likes' |
 
 export interface AnalysisRequest {
   source: Source;
-  target: { baseUrl: string; model: string };
+  target: { provider: ModelProviderId; revision: string } | { baseUrl: string; model: string };
   works: AnalysisWork[];
 }
 
@@ -44,8 +45,6 @@ export interface AnalysisResult {
   draft: TopicDraft;
   evidence: AnalysisEvidence[];
 }
-
-export type ModelSettings = { configured: false } | { configured: true; baseUrl: string; model: string };
 
 export function blankDraft(title = ''): TopicDraft {
   return { title, audience: '', problem: '', opening: '', outline: '', observation: '' };

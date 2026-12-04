@@ -1,16 +1,16 @@
 import { resolve } from 'node:path';
 import type { FastifyInstance } from 'fastify';
+import { modelProviders } from '../../shared/models.ts';
 import type { PageQuery } from '../../shared/pagination.ts';
 import { topicFields, type AnalysisRequest, type TopicDraft, type TopicReference } from '../../shared/topics.ts';
-import { createModelSession, type ModelInput } from '../adapters/model.ts';
 import { requireDemo } from '../fixtures/sample.ts';
 import { AppError } from '../lib/errors.ts';
 import { cursorSchema, offsetPage } from '../lib/pagination.ts';
+import type { createModelSession } from '../services/model-session.ts';
 import { createCardStore } from '../storage/card-store.ts';
 
 export interface TopicRouteOptions {
   dataDirectory?: string;
-  modelFetch?: typeof fetch;
   demoEnabled?: boolean;
 }
 
@@ -35,27 +35,26 @@ function referenceUrl(reference: TopicReference): TopicReference {
   return { ...reference, url: null };
 }
 
-export function registerTopicRoutes(app: FastifyInstance, options: TopicRouteOptions) {
-  const models = createModelSession(options.modelFetch);
+export function registerTopicRoutes(app: FastifyInstance, options: TopicRouteOptions, models: ReturnType<typeof createModelSession>) {
   const demoEnabled = options.demoEnabled === true;
   const directory = resolve(options.dataDirectory ?? process.env.DOUYIN_DESK_DATA_DIR ?? '.local-data');
   const cards = createCardStore(demoEnabled ? resolve(directory, 'demo') : directory);
-
-  app.get('/api/model/settings', () => models.settings());
-  app.put<{ Body: ModelInput }>('/api/model/settings', {
-    schema: { body: objectSchema({
-      baseUrl: { type: 'string', minLength: 1, maxLength: 1000 },
-      model: { type: 'string', minLength: 1, maxLength: 150 },
-      apiKey: { type: 'string', maxLength: 1024 },
-    }) },
-  }, (request) => models.configure(request.body));
-  app.delete('/api/model/settings', () => models.clear());
 
   app.post<{ Body: AnalysisRequest }>('/api/topics/analyze', {
     bodyLimit: 160 * 1024,
     schema: { body: objectSchema({
       source,
-      target: objectSchema({ baseUrl: { type: 'string', minLength: 1, maxLength: 1000 }, model: { type: 'string', minLength: 1, maxLength: 150 } }),
+      target: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          provider: { enum: Object.keys(modelProviders) },
+          revision: { type: 'string', minLength: 1, maxLength: 36 },
+          baseUrl: { type: 'string', minLength: 1, maxLength: 1000 },
+          model: { type: 'string', minLength: 1, maxLength: 150 },
+        },
+        oneOf: [{ required: ['provider', 'revision'] }, { required: ['baseUrl', 'model'] }],
+      },
       works: { type: 'array', minItems: 2, maxItems: 3, items: objectSchema({
         id, title, publishedAt: nullableString(40), likes: nullableCount, comments: nullableCount, text: nullableString(10_000),
       }) },

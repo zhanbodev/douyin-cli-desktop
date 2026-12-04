@@ -158,8 +158,11 @@ export function normalizeVideoText(value: unknown, depth = 0): string | null {
 function cliFailure(reply: JsonObject): CliError {
   const error = object(reply.error);
   const code = nonemptyString(error?.code) ?? nonemptyString(reply.code) ?? 'CLI_FAILED';
-  if (/^(AUTH_REQUIRED|AUTH_EXPIRED|AUTH_CREDENTIALS_MISSING)$/.test(code)) {
-    return new CliError('LOGIN_REQUIRED', '抖音登录已失效，请扫码后继续搜索。', 401);
+  if (code === 'AUTH_EXPIRED') {
+    return new CliError('LOGIN_EXPIRED', '抖音登录已过期，请重新扫码登录。', 401);
+  }
+  if (/^(AUTH_REQUIRED|AUTH_CREDENTIALS_MISSING|AUTH_DEVICE_CHANGED)$/.test(code)) {
+    return new CliError('LOGIN_REQUIRED', '请扫码连接抖音后继续。', 401);
   }
   if (/SCOPE|PERMISSION|FORBIDDEN/.test(code)) {
     return new CliError('PERMISSION_REQUIRED', '当前抖音账号缺少执行这项操作所需的权限。', 403);
@@ -224,6 +227,21 @@ async function pngAt(path: string): Promise<Buffer> {
   throw new CliError('QR_UNAVAILABLE', '无法显示登录二维码，请重新发起扫码。', 502);
 }
 
+export function normalizeConnectionStatus(value: unknown, now = Date.now()): Pick<Connection, 'state' | 'expiresAt'> {
+  const status = object(value);
+  const expiresAt = time(status?.token_expires_at);
+  const reason = nonemptyString(status?.reauthorization_reason);
+  if (status?.token_expired === true || status?.credential_status === 'expired'
+      || (reason && /^(?:(?:token|credentials?)_)?expired$/i.test(reason))
+      || (expiresAt && Date.parse(expiresAt) <= now)) {
+    return { state: 'expired' };
+  }
+  if (status?.logged_in === true && status.reauthorization_required !== true) {
+    return { state: 'connected', ...(expiresAt ? { expiresAt } : {}) };
+  }
+  return { state: 'login-required' };
+}
+
 export function createDouyinCli() {
   let binary: string | undefined;
 
@@ -264,10 +282,11 @@ export function createDouyinCli() {
       const version = versionResult.stdout.match(/\bv?(\d+\.\d+\.\d+(?:-[\w.-]+)?)/)?.[1] ?? null;
       if (versionResult.failed) return { installed: true, version, state: 'unavailable' };
       try {
-        const status = object(await command(detected, ['auth', 'status']));
-        const connected = status?.logged_in === true || status?.token_expired === true;
-        return { installed: true, version, state: connected ? 'connected' : 'login-required' };
-      } catch {
+        const status = await command(detected, ['auth', 'status']);
+        return { installed: true, version, ...normalizeConnectionStatus(status) };
+      } catch (error) {
+        if (error instanceof CliError && error.code === 'LOGIN_EXPIRED') return { installed: true, version, state: 'expired' };
+        if (error instanceof CliError && error.code === 'LOGIN_REQUIRED') return { installed: true, version, state: 'login-required' };
         return { installed: true, version, state: 'unavailable' };
       }
     },

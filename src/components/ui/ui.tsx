@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export const dates = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai' });
 const numbers = new Intl.NumberFormat('zh-CN');
@@ -23,22 +23,8 @@ export function Icon({ name, size = 18 }: { name: 'search' | 'arrow' | 'external
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-export function PageHeading({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
-  return <header className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{actions}</header>;
-}
-
-export function Modal({ children, title, onClose }: { children: ReactNode; title: string; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  useEffect(() => { dialog.current?.showModal(); }, []);
-  return (
-    <dialog ref={dialog} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div className="modal-content">
-        <div className="modal-heading"><h2 id={titleId}>{title}</h2><button type="button" className="icon-button" aria-label="关闭" onClick={onClose}><Icon name="close" /></button></div>
-        {children}
-      </div>
-    </dialog>
-  );
+export function PageHeading({ title, actions }: { title: string; actions?: ReactNode }) {
+  return <header className="page-heading"><h1>{title}</h1>{actions}</header>;
 }
 
 export function countLabel(count: number | null) {

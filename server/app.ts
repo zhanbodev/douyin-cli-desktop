@@ -2,9 +2,15 @@ import Fastify from 'fastify';
 import { createDouyinCli } from './adapters/douyin.ts';
 import { AppError } from './lib/errors.ts';
 import { registerDouyinRoutes } from './routes/douyin-routes.ts';
+import { registerModelRoutes } from './routes/model-routes.ts';
 import { registerTopicRoutes, type TopicRouteOptions } from './routes/topic-routes.ts';
+import { createModelSession } from './services/model-session.ts';
 
-export function createApp(cli = createDouyinCli(), options: TopicRouteOptions = {}) {
+interface AppOptions extends TopicRouteOptions {
+  modelFetch?: typeof fetch;
+}
+
+export function createApp(cli = createDouyinCli(), options: AppOptions = {}) {
   const app = Fastify({ bodyLimit: 8192 });
   const demoEnabled = options.demoEnabled === true;
 
@@ -29,7 +35,9 @@ export function createApp(cli = createDouyinCli(), options: TopicRouteOptions = 
 
   app.get('/api/runtime', () => ({ demoEnabled }));
   registerDouyinRoutes(app, cli, demoEnabled);
-  registerTopicRoutes(app, options);
+  const models = createModelSession(options.modelFetch);
+  registerModelRoutes(app, models);
+  registerTopicRoutes(app, options, models);
 
   return app;
 }

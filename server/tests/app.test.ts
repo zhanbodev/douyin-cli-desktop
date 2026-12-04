@@ -2,10 +2,22 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { SearchRequest } from '../../shared/search.ts';
 import { createApp } from '../app.ts';
-import { decodeSearchCursor, normalizeSearch, normalizeVideoText, parseCliJson } from '../adapters/douyin.ts';
+import { decodeSearchCursor, normalizeConnectionStatus, normalizeSearch, normalizeVideoText, parseCliJson } from '../adapters/douyin.ts';
 import { AppError } from '../lib/errors.ts';
 
 const sampleQuery: SearchRequest = { source: 'sample', keyword: '本地 AI 工具', sort: 'likes', window: 'week' };
+
+test('已过期的抖音凭证不会显示成已连接', () => {
+  const expiresAt = '2026-12-04T12:00:00.000Z';
+  const login = { logged_in: true, token_expires_at: expiresAt };
+  assert.deepEqual(normalizeConnectionStatus(login, Date.parse(expiresAt) - 1), { state: 'connected', expiresAt });
+  assert.deepEqual(normalizeConnectionStatus(login, Date.parse(expiresAt)), { state: 'expired' });
+  assert.deepEqual(normalizeConnectionStatus({ logged_in: true, token_expired: true }), { state: 'expired' });
+  assert.deepEqual(normalizeConnectionStatus({ logged_in: false, credential_status: 'expired' }), { state: 'expired' });
+  assert.deepEqual(normalizeConnectionStatus({ logged_in: false, reauthorization_reason: 'token_expired' }), { state: 'expired' });
+  assert.deepEqual(normalizeConnectionStatus({ logged_in: false, credential_status: 'missing' }), { state: 'login-required' });
+  assert.deepEqual(normalizeConnectionStatus({ logged_in: true, reauthorization_required: true }), { state: 'login-required' });
+});
 
 test('搜索会保留长作品 ID、零互动数和缺失字段', () => {
   const payload = parseCliJson('{"data":{"video_list":[{"aweme_info":{"aweme_id":7491116687000000123,"desc":"参考视频","statistics":{"digg_count":0}},"high_quality_text":"作品文本"}]}}');

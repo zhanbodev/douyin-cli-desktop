@@ -31,8 +31,6 @@
 .page-summary, .page-position { color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .page-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
 .page-button { min-height: 30px; padding: 4px 7px; gap: 4px; border-radius: 7px; font-size: 12px; }
-.table-notice, .table-warning { margin: 8px 13px; }
-.table-warning { color: var(--muted); font-size: 12px; }
 .data-loading { display: inline-flex; gap: 8px; align-items: center; }
 .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #cadcf7; border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

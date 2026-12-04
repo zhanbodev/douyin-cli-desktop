@@ -28,7 +28,8 @@ export interface SearchResult extends SearchRequest, PageResult<Work> {}
 export interface Connection {
   installed: boolean;
   version: string | null;
-  state: 'connected' | 'login-required' | 'unavailable';
+  state: 'connected' | 'login-required' | 'expired' | 'unavailable';
+  expiresAt?: string;
 }
 
 export type LoginResult =

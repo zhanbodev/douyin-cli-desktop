@@ -29,11 +29,10 @@
 .evidence-button[aria-expanded="true"] svg { transform: rotate(90deg); }
 .evidence-source { margin: 6px 0 5px 8px; padding: 8px 10px; border-left: 2px solid #6c9bec; background: #e5f0ff; font-size: 13px; line-height: 1.6; }
 .evidence-source blockquote { margin: 3px 0; color: var(--muted); }
-.settings-form, .topic-editor { display: grid; gap: 13px; }
+.topic-editor { display: grid; gap: 13px; }
 .editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
 .editor-fields .outline-field { grid-column: 2; grid-row: 2 / span 2; }
 .editor-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .card-references ul { margin: 0; padding-left: 18px; color: #385473; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
-.saved-message { color: #256544; font-size: 13px; font-weight: 650; }
 .library-layout { display: grid; grid-template-columns: minmax(285px, .92fr) minmax(0, 1.25fr); gap: 14px; align-items: start; }
 .library-layout .editor-panel { margin-top: 0; }

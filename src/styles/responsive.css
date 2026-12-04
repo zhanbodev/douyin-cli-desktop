@@ -16,7 +16,7 @@
   .rail-link { width: auto; min-height: 36px; margin: 0; padding: 6px; gap: 5px; font-size: 12px; }
   .rail-link svg { width: 15px; height: 15px; }
   .model-link { grid-column: 2; grid-row: 1; }
-  .rail-connection { display: none; }
+  .rail-connection { grid-column: 1 / -1; padding-block: 5px; }
   .main { padding-top: 22px; }
   .page-heading { margin-bottom: 17px; }
   .compare-grid { grid-template-columns: repeat(var(--columns), minmax(227px, 1fr)); overflow-x: auto; padding: 3px 0 7px; }

@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { publishWindows, type SearchRequest, type Work } from '../../../shared/search';
-import { blankDraft, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type ModelSettings, type TopicCard, type TopicDraft, type TopicReference } from '../../../shared/topics';
+import { modelProviders, type ModelProfile } from '../../../shared/models';
+import type { SearchRequest, Work } from '../../../shared/search';
+import { blankDraft, type AnalysisEvidence, type AnalysisRequest, type AnalysisResult, type TopicCard, type TopicDraft, type TopicReference } from '../../../shared/topics';
 import { api, errorText } from '../../lib/api';
 import { TopicEditor } from './TopicEditor';
+import { useToast } from '../../components/ui/Toast';
 import { countLabel, dates, Icon, PageHeading } from '../../components/ui/ui';
 import { SourceBadge, WorkThumbnail } from '../../components/works/WorkPresentation';
 
@@ -13,54 +15,58 @@ export interface Comparison {
 
 interface Props {
   comparison: Comparison;
-  settings: ModelSettings;
+  model: ModelProfile | null;
+  onLoginRequired: (error: unknown, resume: () => void) => boolean;
   onSettings: () => void;
   onSearch: () => void;
   onLibrary: () => void;
 }
 
-export function ComparisonPage({ comparison, settings, onSettings, onSearch, onLibrary }: Props) {
+export function ComparisonPage({ comparison, model, onLoginRequired, onSettings, onSearch, onLibrary }: Props) {
+  const { notify } = useToast();
   const [works, setWorks] = useState(comparison.works);
-  const [textState, setTextState] = useState<Record<string, { loading: boolean; note?: string }>>({});
+  const [readingText, setReadingText] = useState<Record<string, boolean>>({});
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [evidenceOpen, setEvidenceOpen] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [analysisError, setAnalysisError] = useState('');
   const [draft, setDraft] = useState<TopicDraft | null>(null);
   const [draftId] = useState(() => crypto.randomUUID());
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [saveError, setSaveError] = useState('');
   const { query } = comparison;
   const isSample = query.source === 'sample';
   const references: TopicReference[] = works.map((work) => ({ id: work.id, title: work.title.slice(0, 1000), source: query.source, url: work.sourceUrl }));
 
   async function readText(work: Work) {
-    setTextState((previous) => ({ ...previous, [work.id]: { loading: true } }));
+    setReadingText((previous) => ({ ...previous, [work.id]: true }));
     try {
       const answer = await api<{ text: string | null }>('/api/works/text', { id: work.id });
       setWorks((previous) => previous.map((item) => item.id === work.id ? { ...item, text: answer.text } : item));
-      setTextState((previous) => ({ ...previous, [work.id]: { loading: false, note: answer.text ? undefined : '官方 CLI 暂未返回作品文本。' } }));
+      notify(answer.text
+        ? { tone: 'success', message: '作品文本已读取。' }
+        : { tone: 'info', message: '官方 CLI 暂未返回作品文本。' });
     } catch (error) {
-      setTextState((previous) => ({ ...previous, [work.id]: { loading: false, note: errorText(error) } }));
+      if (!onLoginRequired(error, () => void readText(work))) notify({ tone: 'error', message: errorText(error) });
+    } finally {
+      setReadingText((previous) => ({ ...previous, [work.id]: false }));
     }
   }
 
   async function analyze() {
-    if (!settings.configured) return;
+    if (!model) return;
     setAnalyzing(true);
-    setAnalysisError('');
     setEvidenceOpen(null);
     try {
-      const { baseUrl, model } = settings;
-      const request: AnalysisRequest = { source: query.source, target: { baseUrl, model }, works: works.map(({ id, title, publishedAt, likes, comments, text }) => ({
+      const { provider, revision } = model;
+      const request: AnalysisRequest = { source: query.source, target: { provider, revision }, works: works.map(({ id, title, publishedAt, likes, comments, text }) => ({
         id, title: title.slice(0, 1000), publishedAt, likes, comments, text: text?.slice(0, 10_000) ?? null,
       })) };
       const result = await api<AnalysisResult>('/api/topics/analyze', request);
       setAnalysis(result);
       setDraft((previous) => previous ?? result.draft);
+      notify({ tone: 'success', message: '选题建议已生成。' });
     } catch (error) {
-      setAnalysisError(errorText(error));
+      notify({ tone: 'error', message: errorText(error) });
     } finally {
       setAnalyzing(false);
     }
@@ -69,13 +75,13 @@ export function ComparisonPage({ comparison, settings, onSettings, onSearch, onL
   async function save() {
     if (!draft) return;
     setSaving(true);
-    setSaveError('');
     setSaved(false);
     try {
       await api<TopicCard>(`/api/topics/cards/${draftId}`, { draft, references }, 'PUT');
       setSaved(true);
+      notify({ tone: 'success', message: '已保存到选题库。' });
     } catch (error) {
-      setSaveError(errorText(error));
+      notify({ tone: 'error', message: errorText(error) });
     } finally {
       setSaving(false);
     }
@@ -96,7 +102,7 @@ export function ComparisonPage({ comparison, settings, onSettings, onSearch, onL
   }
 
   return <>
-    <PageHeading title="作品对比" description={`「${query.keyword}」 · ${publishWindows[query.window]} · ${works.length} 条作品`} actions={<button className="button secondary" type="button" onClick={onSearch}><Icon name="chevron-left" size={15} /> 返回搜索</button>} />
+    <PageHeading title="作品对比" actions={<button className="button secondary" type="button" onClick={onSearch}><Icon name="chevron-left" size={15} /> 返回搜索</button>} />
     <section className="compare-grid" style={{ '--columns': works.length } as React.CSSProperties} aria-label="并排比较作品">
       {works.map((work) => <article className="compare-card" key={work.id}>
         <div className="compare-title"><WorkThumbnail source={work.coverUrl} large /><SourceBadge source={query.source} /><h2>{work.title}</h2><p className="subtle">{work.author ?? '作者未获取'}</p></div>
@@ -107,8 +113,8 @@ export function ComparisonPage({ comparison, settings, onSettings, onSearch, onL
         </dl>
         <section className="compare-text">
           <h3>作品文本</h3>
-          {work.text ? <p className="detail-text">{work.text}</p> : <p className="subtle">{textState[work.id]?.note ?? '这条结果暂未提供作品文本。'}</p>}
-          {!work.text && !isSample && /^[1-9]\d{0,18}$/.test(work.id) && <button className="button secondary" type="button" disabled={textState[work.id]?.loading} onClick={() => void readText(work)}>{textState[work.id]?.loading ? '正在读取…' : '读取作品文本'}</button>}
+          {work.text ? <p className="detail-text">{work.text}</p> : <p className="subtle">这条结果暂未提供作品文本。</p>}
+          {!work.text && !isSample && /^[1-9]\d{0,18}$/.test(work.id) && <button className="button secondary" type="button" disabled={readingText[work.id]} onClick={() => void readText(work)}>{readingText[work.id] ? '正在读取…' : '读取作品文本'}</button>}
         </section>
         {work.sourceUrl && <a className="reference-link" href={work.sourceUrl} target="_blank" rel="noreferrer">在抖音查看 <Icon name="external" size={14} /></a>}
       </article>)}
@@ -116,12 +122,11 @@ export function ComparisonPage({ comparison, settings, onSettings, onSearch, onL
 
     <section className="analysis-panel" aria-labelledby="analysis-title">
       <div className="section-heading"><div><h2 id="analysis-title">生成选题</h2><p className="subtle">结合这 {works.length} 条作品的内容结构，整理一个值得尝试的拍摄方向。</p></div></div>
-      {settings.configured ? <>
-        <p className="model-disclosure">目标服务 <strong>{new URL(settings.baseUrl).host}</strong> · {settings.model}。生成时发送本页所选作品的标题、可用文本、发布时间和互动指标。</p>
+      {model ? <>
+        <p className="model-disclosure">目标服务 <strong>{modelProviders[model.provider]}</strong>{model.baseUrl && ` · ${new URL(model.baseUrl).host}`} · {model.model || '默认模型'}。生成时发送本页所选作品的标题、可用文本、发布时间和互动指标。</p>
         <div className="editor-actions"><button className="button primary" type="button" disabled={analyzing} onClick={() => void analyze()}>{analyzing ? '正在分析…' : '发送所选作品并生成'}</button><button className="button secondary" type="button" onClick={onSettings}>模型设置</button></div>
       </> : <button className="button secondary" type="button" onClick={onSettings}><Icon name="settings" size={16} /> 设置模型</button>}
       {!draft && <button className="text-button" type="button" onClick={() => changeDraft(blankDraft(query.keyword))}>手动填写选题卡</button>}
-      {analysisError && <p className="notice danger" role="alert">{analysisError}</p>}
       {analysis && <div className="analysis-result">
         <section className="analysis-card"><h3>选题建议</h3><strong className="analysis-topic">{analysis.draft.title}</strong><p className="subtle">{analysis.draft.opening}</p>
           {draft && draft !== analysis.draft && <button className="text-button" type="button" disabled={saving} onClick={() => changeDraft(analysis.draft)}>用这份建议填入选题卡</button>}
@@ -132,6 +137,6 @@ export function ComparisonPage({ comparison, settings, onSettings, onSearch, onL
       </div>}
     </section>
 
-    {draft && <section className="editor-panel" aria-label="选题卡"><div className="section-heading"><h2>选题卡</h2>{saved && <button className="button secondary" type="button" onClick={onLibrary}>查看选题库</button>}</div><TopicEditor draft={draft} references={references} onChange={changeDraft} onSave={() => void save()} saving={saving} saved={saved} saveError={saveError} /></section>}
+    {draft && <section className="editor-panel" aria-label="选题卡"><div className="section-heading"><h2>选题卡</h2>{saved && <button className="button secondary" type="button" onClick={onLibrary}>查看选题库</button>}</div><TopicEditor draft={draft} references={references} onChange={changeDraft} onSave={() => void save()} saving={saving} /></section>}
   </>;
 }
